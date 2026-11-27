@@ -1,0 +1,19 @@
+# macOS / iCloud
+.DS_Store
+Icon?
+
+# KiCad
+.history/
+*-backups/
+fp-info-cache
+*.kicad_prl
+_autosave-*
+~*.lck
+
+# Arduino / build
+build/
+*.bin
+*.elf
+
+# Segreti locali
+secrets.h
