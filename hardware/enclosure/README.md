@@ -2,7 +2,11 @@
 
 Contenitore del dispositivo HTY_LFBS. Progettato in Fusion 360 (file `HTY_LFBS`, componente `enclosure`); contiene la scheda, il modulo DMX e il connettore XLR.
 
-![Enclosure](enclosure.png)
+<img src="enclosure.png" alt="Enclosure chiuso" width="560">
+
+Assemblato, con il guscio nascosto per mostrare l'interno: scheda, orologio con batteria CR2032, level shifter, modulo DMX e connettore XLR.
+
+<img src="assemblaggio.png" alt="Assemblaggio: vista interna" width="560">
 
 ## File
 
@@ -12,6 +16,7 @@ Contenitore del dispositivo HTY_LFBS. Progettato in Fusion 360 (file `HTY_LFBS`,
 | `HTY_LFBS_enclosure.step` | solo l'enclosure, in formato neutro per altri programmi |
 | `print/enclosure_corpo1_fondo.3mf` | parte bassa, per la stampa |
 | `print/enclosure_corpo2_guscio.3mf` | guscio, per la stampa |
+| `print/*.stl` | stessi due pezzi in STL: GitHub li mostra come modello 3D da ruotare, basta aprire il file |
 
 ## Pezzi
 

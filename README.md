@@ -94,7 +94,11 @@ Circuito stampato di 25,65 × 132,16 mm, progettato con KiCad 10, che riunisce t
 | <img src="docs/img/pcb-3d-top.png" alt="PCB dall'alto" width="120"> | Render 3D generato dal file KiCad. Dall'alto verso il basso: ESP32-C3, orologio DS3231, level shifter U2 con C1, modulo DMX e connettore XLR. |
 |---|---|
 
-Il contenitore, con il progetto Fusion 360 completo, è in [hardware/enclosure/](hardware/enclosure/). Altri file: [PDF di assemblaggio](hardware/HTY_LFBS__Assembly.pdf), [BOM interattivo](hardware/bom/ibom.html) (da aprire nel browser), [modello 3D STEP](hardware/HTY_LFBS.step), [note hardware](hardware/README.md).
+Il contenitore, con il progetto Fusion 360 completo, è in [hardware/enclosure/](hardware/enclosure/). I modelli 3D si ruotano direttamente su GitHub: [fondo](hardware/enclosure/print/enclosure_corpo1_fondo.stl) e [guscio](hardware/enclosure/print/enclosure_corpo2_guscio.stl).
+
+<img src="hardware/enclosure/assemblaggio.png" alt="Assemblaggio: vista interna" width="560">
+
+ Altri file: [PDF di assemblaggio](hardware/HTY_LFBS__Assembly.pdf), [BOM interattivo](hardware/bom/ibom.html) (da aprire nel browser), [modello 3D STEP](hardware/HTY_LFBS.step), [note hardware](hardware/README.md).
 
 ---
 
