@@ -94,7 +94,7 @@ Circuito stampato di 25,65 × 132,16 mm, progettato con KiCad 10, che riunisce t
 | <img src="docs/img/pcb-3d-top.png" alt="PCB dall'alto" width="120"> | Render 3D generato dal file KiCad. Dall'alto verso il basso: ESP32-C3, orologio DS3231, level shifter U2 con C1, modulo DMX e connettore XLR. |
 |---|---|
 
-Altri file: [PDF di assemblaggio](hardware/HTY_LFBS__Assembly.pdf), [BOM interattivo](hardware/bom/ibom.html) (da aprire nel browser), [modello 3D STEP](hardware/HTY_LFBS.step), [note hardware](hardware/README.md).
+Il contenitore, con il progetto Fusion 360 completo, è in [hardware/enclosure/](hardware/enclosure/). Altri file: [PDF di assemblaggio](hardware/HTY_LFBS__Assembly.pdf), [BOM interattivo](hardware/bom/ibom.html) (da aprire nel browser), [modello 3D STEP](hardware/HTY_LFBS.step), [note hardware](hardware/README.md).
 
 ---
 
@@ -179,6 +179,7 @@ hty-lfbs/
 ├── LICENSE                          # GPL-3.0 (software)
 ├── LICENSE-HARDWARE.txt             # CERN OHL v2-S (hardware)
 ├── hardware/                        # KiCad, STEP, assemblaggio, BOM, gerber JLCPCB
+│   └── enclosure/                   # contenitore: Fusion 360 (.f3d), STEP, 3MF per la stampa
 ├── firmware/
 │   ├── MorseDMXController/
 │   │   └── MorseDMXController.ino   # sketch principale
