@@ -1,9 +1,13 @@
 # HTY_LFBS — Documentazione Tecnica
 
-Questo documento descrive la struttura elettronica, meccanica e il software del dispositivo **“Hey there you, looking for a brighter season” (HTY_LFBS)**: un controller DMX che fa lampeggiare una frase in codice Morse su una luce, di notte, a intervalli casuali.
-L'opera artistica, il concetto e i diritti sull'installazione appartengono integralmente a **Davide Sgambaro**.
+## Un'opera di Davide Sgambaro
 
-La progettazione e realizzazione **tecnica, elettronica e software** sono state eseguite da **Dario Capello**, che ne detiene la paternità intellettuale limitatamente a tali componenti.
+**“Hey there you, looking for a brighter season”** è un'opera di **Davide Sgambaro**.
+Il concetto, l'opera artistica e i diritti sull'installazione appartengono integralmente a lui.
+
+**Questa repo non è l'opera: contiene solo la sua documentazione tecnica.** Descrive l'elettronica e il software del dispositivo che la fa funzionare: un controller DMX che fa lampeggiare una frase in codice Morse su una luce, di notte, a intervalli casuali.
+
+La progettazione e realizzazione **tecnica, elettronica e software** del dispositivo sono state eseguite da **Dario Capello**, che ne detiene la paternità intellettuale limitatamente a tali componenti.
 
 > ⚠️ **Avvertenza**: la luce è stroboscopica e può indurre crisi in persone fotosensibili. In mostra o in performance segnalarlo sempre al pubblico.
 

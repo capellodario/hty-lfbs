@@ -2,7 +2,7 @@
 
 Controller DMX-512 basato su ESP32-C3 che traduce una frase testuale in codice Morse e la trasmette come sequenza di lampeggi su un canale DMX, entro una finestra oraria configurabile, ripetendola a intervalli casuali. Configurazione completa via pagina web servita direttamente dal dispositivo (nessun cablaggio dati necessario dopo il flash iniziale).
 
-> Progetto sviluppato in ambito di pratica artistica/scultorea che indaga il rapporto tra dispositivi tecnologici, automazione e temporalità del corpo — il lampeggio Morse notturno come gesto macchinico che eccede la sua funzione comunicativa originaria.
+> Documentazione tecnica del firmware dell'opera **“Hey there you, looking for a brighter season”** di **Davide Sgambaro**, a cui appartengono opera e concetto. Il firmware è di Dario Capello (GPL-3.0). Vedi il [README principale](../README.md).
 
 ---
 
