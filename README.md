@@ -9,8 +9,6 @@ Il concetto, l'opera artistica e i diritti sull'installazione appartengono integ
 
 La progettazione e realizzazione **tecnica, elettronica e software** del dispositivo sono state eseguite da **Dario Capello**, che ne detiene la paternità intellettuale limitatamente a tali componenti.
 
-> ⚠️ **Avvertenza**: la luce è stroboscopica e può indurre crisi in persone fotosensibili. In mostra o in performance segnalarlo sempre al pubblico.
-
 <img src="docs/img/pcb-3d-iso.png" alt="Render 3D della scheda" width="640">
 
 ---

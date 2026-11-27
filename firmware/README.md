@@ -59,7 +59,6 @@ Tutta la logica di temporizzazione è **non bloccante** (basata su `millis()`, n
 
 ## ⚠️ Avvertenze di sicurezza
 
-- **Epilessia fotosensibile**: le luci stroboscopiche possono indurre crisi in soggetti fotosensibili. Segnalare sempre chiaramente la presenza di effetti stroboscopici in ogni contesto espositivo o performativo in cui il dispositivo viene mostrato al pubblico.
 - **Alimentazione**: il modulo DMX e il fixture luminoso lavorano tipicamente a 230V AC lato luce; l'elettronica di controllo (ESP32, RTC, level shifter) lavora invece a 3.3V/5V DC. Non mischiare mai i riferimenti di massa tra i due domini senza un isolamento adeguato (opto-isolatore) se si opera in condizioni non controllate.
 - **Password dell'Access Point**: cambiare `AP_PASSWORD` nel codice prima di utilizzare il dispositivo in un luogo non privato o in un'installazione incustodita — chiunque si connetta alla rete WiFi ha accesso completo alla configurazione, senza ulteriore autenticazione applicativa.
 - **Fixture non pensati per l'uso continuo**: alcuni stroboscopi a LED sconsigliano il collegamento a dimmer esterni o cicli di accensione/spegnimento troppo ravvicinati nel tempo: verificare sempre il manuale del proprio fixture.
