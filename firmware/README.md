@@ -146,7 +146,7 @@ Installabili da Library Manager (Arduino IDE → Strumenti → Gestione Librerie
 4. Premere **"Imposta l'ora di questo dispositivo"** per sincronizzare l'orologio del controller con quello del telefono/PC in uso (necessario solo al primo utilizzo o se la batteria tampone dell'RTC si è scaricata).
 5. Compilare i campi di configurazione (vedi tabella sotto) e premere **"Salva configurazione"**.
 
-![Pagina di configurazione: canali DMX](../docs/img/Configurazione.png)
+<img src="../docs/img/Configurazione.png" alt="Pagina di configurazione: canali DMX" width="300">
 
 ### Riferimento campi
 

@@ -7,7 +7,7 @@ La progettazione e realizzazione **tecnica, elettronica e software** sono state 
 
 > ⚠️ **Avvertenza**: la luce è stroboscopica e può indurre crisi in persone fotosensibili. In mostra o in performance segnalarlo sempre al pubblico.
 
-![Render 3D della scheda](docs/img/pcb-3d-iso.png)
+<img src="docs/img/pcb-3d-iso.png" alt="Render 3D della scheda" width="640">
 
 ---
 
@@ -87,7 +87,7 @@ Per informazioni tecniche, richieste di manutenzione o chiarimenti sul funzionam
 
 Circuito stampato di 25,65 × 132,16 mm, progettato con KiCad 10, che riunisce tutti i componenti. Ordinabile a JLCPCB con il file in [hardware/gerber/](hardware/gerber/).
 
-| ![PCB dall'alto](docs/img/pcb-3d-top.png) | Render 3D generato dal file KiCad. Dall'alto verso il basso: ESP32-C3, orologio DS3231, level shifter U2 con C1, modulo DMX e connettore XLR. |
+| <img src="docs/img/pcb-3d-top.png" alt="PCB dall'alto" width="120"> | Render 3D generato dal file KiCad. Dall'alto verso il basso: ESP32-C3, orologio DS3231, level shifter U2 con C1, modulo DMX e connettore XLR. |
 |---|---|
 
 Altri file: [PDF di assemblaggio](hardware/HTY_LFBS__Assembly.pdf), [BOM interattivo](hardware/bom/ibom.html) (da aprire nel browser), [modello 3D STEP](hardware/HTY_LFBS.step), [note hardware](hardware/README.md).
@@ -96,16 +96,9 @@ Altri file: [PDF di assemblaggio](hardware/HTY_LFBS__Assembly.pdf), [BOM interat
 
 ## Schema Elettronico
 
-![Schema elettrico](docs/img/schema-elettrico.png)
+<img src="docs/img/schema-elettrico.png" alt="Schema elettrico KiCad" width="760">
 
-```mermaid
-flowchart LR
-    tel["Telefono<br/>(pagina web)"] -- WiFi --> esp["ESP32-C3"]
-    rtc["Orologio DS3231"] -- I2C --> esp
-    esp -- "UART 3,3 V" --> ls["Level shifter<br/>SN74AHCT125N"]
-    ls -- "5 V" --> dmx["Modulo DMX"]
-    dmx -- XLR --> fx["Luce DMX"]
-```
+<img src="docs/img/schema-blocchi.svg" alt="Schema a blocchi" width="900">
 
 ## Connessioni Elettriche
 
@@ -134,29 +127,29 @@ Schemi completi (macchina a stati, sequenza di configurazione, temporizzazione):
 
 ## Uso: configurazione dalla pagina web
 
-![Pagina di configurazione](docs/img/pagina-web.png)
+<img src="docs/img/pagina-web.png" alt="Pagina di configurazione" width="320">
 
 1. **Collegarsi** alla rete WiFi `MorseController` (password in `AP_PASSWORD`, riga 90 dello sketch; **cambiarla** prima di un uso pubblico).
 2. **Aprire** `http://192.168.4.1/` nel browser.
 3. **Impostare l'ora** con il pulsante «Imposta l'ora di questo dispositivo» (al primo uso o se la batteria dell'orologio è scarica).
 
-   ![Impostazione dell'orario](docs/img/orario.png)
+   <img src="docs/img/orario.png" alt="Impostazione dell'orario" width="300">
 
 4. **Scrivere la frase** (solo A–Z, 0–9 e spazio, massimo 100 caratteri).
 
-   ![Frase Morse](docs/img/Frase.png)
+   <img src="docs/img/Frase.png" alt="Frase Morse" width="300">
 
 5. **Scegliere le attese** tra una ripetizione e l'altra.
 
-   ![Attesa tra le ripetizioni](docs/img/Attesa.png)
+   <img src="docs/img/Attesa.png" alt="Attesa tra le ripetizioni" width="300">
 
 6. **Impostare i canali DMX**: il canale master (lampeggia in Morse) deve coincidere con l'indirizzo DMX della luce; fino a 4 canali extra con valore fisso (per esempio la velocità dello strobo interno).
 
-   ![Canali DMX](docs/img/Configurazione.png)
+   <img src="docs/img/Configurazione.png" alt="Canali DMX" width="300">
 
 7. **Salvare.** I valori restano in memoria anche dopo uno spegnimento.
 
-   ![Salvataggio](docs/img/Salvataggio.png)
+   <img src="docs/img/Salvataggio.png" alt="Salvataggio" width="300">
 
 Descrizione completa dei campi e risoluzione dei problemi: [firmware/README.md](firmware/README.md).
 
