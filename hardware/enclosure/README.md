@@ -30,7 +30,7 @@ Vista esplosa: guscio, scheda con componenti e fondo, separati lungo l'asse di m
 | Corpo 2, guscio | 30,1 × 136,6 × 36,6 | 31,7 cm³ |
 
 - Unità del progetto: millimetri.
-- Materiale assegnato nel modello: Plastica ABS.
+- Materiale di stampa: PLA.
 - Le misure sono lette dal modello; i nomi «fondo» e «guscio» descrivono le proporzioni dei due pezzi.
 
 ## Da sapere
