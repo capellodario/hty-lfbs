@@ -96,7 +96,7 @@ Il contenitore, con il progetto Fusion 360 completo, è in [hardware/enclosure/]
 
 <img src="hardware/enclosure/vista-esplosa.png" alt="Vista esplosa" width="560">
 
- Altri file: [PDF di assemblaggio](hardware/HTY_LFBS__Assembly.pdf), [BOM interattivo](hardware/bom/ibom.html) (da aprire nel browser), [modello 3D STEP](hardware/HTY_LFBS.step), [note hardware](hardware/README.md).
+ Altri file: [modello 3D STEP](hardware/HTY_LFBS.step), [note hardware](hardware/README.md).
 
 ---
 
@@ -180,7 +180,7 @@ hty-lfbs/
 ├── README.md
 ├── LICENSE                          # GPL-3.0 (software)
 ├── LICENSE-HARDWARE.txt             # CERN OHL v2-S (hardware)
-├── hardware/                        # KiCad, STEP, assemblaggio, BOM, gerber JLCPCB
+├── hardware/                        # KiCad, modello 3D STEP, gerber JLCPCB
 │   └── enclosure/                   # contenitore: Fusion 360 (.f3d), STEP, 3MF per la stampa
 ├── firmware/
 │   ├── MorseDMXController/

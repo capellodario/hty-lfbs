@@ -6,8 +6,6 @@ Scheda `HTY_LFBS`: 25,65 × 132,16 mm, progettata con KiCad 10.
 |---|---|
 | `HTY_LFBS.kicad_sch`, `.kicad_pcb`, `.kicad_pro` | progetto KiCad (schema e circuito stampato) |
 | `HTY_LFBS.step` | modello 3D della scheda |
-| `HTY_LFBS__Assembly.pdf` | guida di assemblaggio |
-| `bom/ibom.html` | BOM interattivo: aprilo nel browser per vedere dove va ogni componente |
 | `gerber/` | file pronti per l'ordine a JLCPCB |
 
 ## Componenti
