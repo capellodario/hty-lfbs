@@ -143,7 +143,7 @@ Installabili da Library Manager (Arduino IDE → Strumenti → Gestione Librerie
 1. Alimentare il dispositivo. Al boot viene creato un Access Point WiFi.
 2. Connettersi alla rete **`MorseController`** (password definita in `AP_PASSWORD` all'inizio dello sketch, riga 90 — **cambiarla** prima di un uso pubblico: la repo è pubblica, quindi la password di default la conosce chiunque).
 3. Aprire un browser all'indirizzo **`http://192.168.4.1/`**.
-4. Premere **"Imposta RTC all'ora di questo dispositivo"** per sincronizzare l'orologio del controller con quello del telefono/PC in uso (necessario solo al primo utilizzo o se la batteria tampone dell'RTC si è scaricata).
+4. Premere **"Imposta l'ora di questo dispositivo"** per sincronizzare l'orologio del controller con quello del telefono/PC in uso (necessario solo al primo utilizzo o se la batteria tampone dell'RTC si è scaricata).
 5. Compilare i campi di configurazione (vedi tabella sotto) e premere **"Salva configurazione"**.
 
 ![Pagina di configurazione: canali DMX](../docs/img/Configurazione.png)

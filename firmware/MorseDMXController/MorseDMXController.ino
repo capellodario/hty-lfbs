@@ -424,102 +424,114 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morse DMX Controller</title>
+<title>Morse DMX</title>
 <style>
-  body { font-family: -apple-system, Arial, sans-serif; max-width: 480px; margin: 20px auto; padding: 0 16px; background:#111; color:#eee; }
-  h1 { font-size: 1.3em; }
-  fieldset { border: 1px solid #444; border-radius: 8px; margin-bottom: 16px; padding: 12px; }
-  legend { padding: 0 6px; color: #9cf; }
-  label { display: block; margin-top: 8px; font-size: 0.9em; color: #ccc; }
-  input[type=text], input[type=number] { width: 100%; padding: 6px; margin-top: 3px; border-radius: 4px; border: 1px solid #555; background:#222; color:#eee; box-sizing: border-box; }
-  .row { display:flex; gap: 8px; }
-  .row > div { flex:1; }
-  button { width:100%; padding: 10px; margin-top: 14px; background:#2a6; border:none; border-radius:6px; color:#fff; font-size:1em; }
-  #status { padding:10px; border-radius:8px; background:#222; margin-bottom:16px; }
-  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
-  .on { background:#4f4; } .off { background:#888; }
-  .hint { font-size:0.8em; color:#999; margin-top:4px; }
-  #testBtn { background:#c33; user-select:none; -webkit-user-select:none; touch-action:none; }
-  #testBtn.active { background:#f55; }
+  :root { --bg:#141414; --raise:#1c1c1c; --field:#232323; --line:rgba(255,255,255,.09); --t1:#ececec; --t2:#a6a6a6; --t3:#767676; --acc:#e6a23c; --r:12px; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--t1); font:400 15px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
+  main { max-width:480px; margin:0 auto; padding:24px 16px 48px; }
+  header { margin-bottom:24px; }
+  h1 { margin:0; font-size:20px; font-weight:500; line-height:28px; }
+  h2 { margin:0 0 16px; font-size:13px; font-weight:500; color:var(--t2); }
+  .mono, input, #clock { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  #status { display:flex; align-items:center; gap:8px; margin-top:8px; color:var(--t2); font-size:14px; }
+  .dot { flex:none; width:8px; height:8px; border-radius:50%; background:var(--t3); transition:background-color .2s; }
+  .dot.on { background:var(--acc); }
+  #clock { margin-top:4px; color:var(--t3); font-size:13px; }
+  section { background:var(--raise); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
+  label, .lbl { display:block; font-size:13px; color:var(--t2); }
+  .field { margin-top:16px; }
+  .field:first-of-type { margin-top:0; }
+  input { width:100%; height:40px; padding:0 12px; border:1px solid var(--line); border-radius:8px; background:var(--field); color:var(--t1); font-size:15px; outline:none; transition:border-color .15s; }
+  input[type=text] { margin-top:8px; }
+  input:focus-visible, button:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  .line { display:grid; grid-template-columns:72px 1fr 8px 1fr; align-items:center; gap:8px; margin-top:12px; }
+  .line:first-of-type { margin-top:0; }
+  .line .sep { text-align:center; color:var(--t3); }
+  .pair { display:grid; grid-template-columns:24px 1fr 1fr; align-items:center; gap:8px; margin-top:8px; }
+  .pair.head { margin:0 0 4px; font-size:13px; color:var(--t2); }
+  .pair .n { color:var(--t3); font-size:13px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .hint { margin:12px 0 0; font-size:13px; color:var(--t3); }
+  #morse { display:flex; flex-wrap:wrap; gap:4px 12px; min-height:20px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
+  #morse span { display:flex; align-items:center; gap:3px; height:8px; }
+  #morse i { display:block; height:6px; width:6px; border-radius:3px; background:var(--acc); }
+  #morse i.b { width:18px; }
+  #morse b { width:12px; }
+  button { width:100%; height:44px; border:1px solid var(--line); border-radius:10px; background:var(--field); color:var(--t1); font-family:inherit; font-size:15px; font-weight:500; cursor:pointer; transition:background-color .15s,border-color .15s,transform .1s; }
+  button:active { transform:scale(.98); }
+  button.primary { background:var(--acc); border-color:var(--acc); color:#1a1205; }
+  #testBtn { user-select:none; -webkit-user-select:none; touch-action:none; }
+  #testBtn.active { background:var(--acc); border-color:var(--acc); color:#1a1205; }
+  section button { margin-top:16px; }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,8px); padding:8px 16px; border-radius:10px; background:#2a2a2a; border:1px solid var(--line); color:var(--t1); font-size:14px; opacity:0; pointer-events:none; transition:opacity .2s,transform .2s; }
+  #toast.show { opacity:1; transform:translate(-50%,0); }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
-<h1>&#9889; Morse DMX Controller</h1>
-
-<div id="status">
-  <span class="dot off" id="statusDot"></span><span id="statusText">Caricamento...</span><br>
-  <small id="clock"></small>
-</div>
+<main>
+<header>
+  <h1>Morse DMX</h1>
+  <div id="status"><span class="dot" id="statusDot"></span><span id="statusText">Caricamento</span></div>
+  <div id="clock"></div>
+</header>
 
 <form id="cfgForm">
-  <fieldset>
-    <legend>Orario</legend>
-    <div class="row">
-      <div><label>Inizio (ora)<input type="number" id="startH" min="0" max="23"></label></div>
-      <div><label>Inizio (min)<input type="number" id="startM" min="0" max="59"></label></div>
-    </div>
-    <div class="row">
-      <div><label>Fine (ora)<input type="number" id="stopH" min="0" max="23"></label></div>
-      <div><label>Fine (min)<input type="number" id="stopM" min="0" max="59"></label></div>
-    </div>
-    <small>La finestra puo attraversare la mezzanotte (es. 22:00 -&gt; 06:00).</small>
-  </fieldset>
+  <section>
+    <h2>Frase</h2>
+    <label for="phrase">Testo, solo A-Z, 0-9 e spazio</label>
+    <input type="text" id="phrase" maxlength="100" autocapitalize="characters" autocomplete="off" spellcheck="false">
+    <div id="morse" aria-label="Anteprima in codice Morse"></div>
+  </section>
 
-  <fieldset>
-    <legend>Frase Morse</legend>
-    <label>Testo (solo A-Z, 0-9, spazio)
-      <input type="text" id="phrase" maxlength="100">
-    </label>
-  </fieldset>
+  <section>
+    <h2>Finestra oraria</h2>
+    <div class="line"><span class="lbl">Inizio</span>
+      <input type="number" id="startH" min="0" max="23" inputmode="numeric" aria-label="Ora di inizio"><span class="sep">:</span>
+      <input type="number" id="startM" min="0" max="59" inputmode="numeric" aria-label="Minuti di inizio"></div>
+    <div class="line"><span class="lbl">Fine</span>
+      <input type="number" id="stopH" min="0" max="23" inputmode="numeric" aria-label="Ora di fine"><span class="sep">:</span>
+      <input type="number" id="stopM" min="0" max="59" inputmode="numeric" aria-label="Minuti di fine"></div>
+    <p class="hint">Può attraversare la mezzanotte, per esempio 22:00 → 06:00</p>
+  </section>
 
-  <fieldset>
-    <legend>Attesa tra ripetizioni</legend>
-    <div class="row">
-      <div><label>Minuti minimi<input type="number" id="waitMin" min="0"></label></div>
-      <div><label>Minuti massimi<input type="number" id="waitMax" min="0"></label></div>
+  <section>
+    <h2>Attesa tra le ripetizioni</h2>
+    <div class="cols">
+      <div><label for="waitMin">Minimo, minuti</label><input type="number" id="waitMin" min="0" inputmode="numeric"></div>
+      <div><label for="waitMax">Massimo, minuti</label><input type="number" id="waitMax" min="0" inputmode="numeric"></div>
     </div>
-  </fieldset>
+  </section>
 
-  <fieldset>
-    <legend>DMX canale master</legend>
-    <label>Indirizzo canale (Dimmer/Master della luce)
-      <input type="number" id="dmxAddress" min="1" max="512">
-    </label>
-  </fieldset>
+  <section>
+    <h2>DMX</h2>
+    <label for="dmxAddress">Canale master, dimmer della luce</label>
+    <input type="number" id="dmxAddress" min="1" max="512" inputmode="numeric" style="margin-top:8px">
+    <div class="lbl" style="margin:20px 0 8px">Canali extra con valore fisso</div>
+    <div class="pair head"><span></span><span>Canale</span><span>Valore</span></div>
+    <div class="pair"><span class="n">1</span><input type="number" id="exCh0" min="0" max="512" inputmode="numeric" aria-label="Canale 1"><input type="number" id="exVal0" min="0" max="255" inputmode="numeric" aria-label="Valore 1"></div>
+    <div class="pair"><span class="n">2</span><input type="number" id="exCh1" min="0" max="512" inputmode="numeric" aria-label="Canale 2"><input type="number" id="exVal1" min="0" max="255" inputmode="numeric" aria-label="Valore 2"></div>
+    <div class="pair"><span class="n">3</span><input type="number" id="exCh2" min="0" max="512" inputmode="numeric" aria-label="Canale 3"><input type="number" id="exVal2" min="0" max="255" inputmode="numeric" aria-label="Valore 3"></div>
+    <div class="pair"><span class="n">4</span><input type="number" id="exCh3" min="0" max="512" inputmode="numeric" aria-label="Canale 4"><input type="number" id="exVal3" min="0" max="255" inputmode="numeric" aria-label="Valore 4"></div>
+    <p class="hint">Canale 0 disattiva la riga</p>
+  </section>
 
-  <fieldset>
-    <legend>DMX canali extra</legend>
-    <div class="row">
-      <div><label>Canale 1<input type="number" id="exCh0" min="0" max="512"></label></div>
-      <div><label>Valore 1<input type="number" id="exVal0" min="0" max="255"></label></div>
-    </div>
-    <div class="row">
-      <div><label>Canale 2<input type="number" id="exCh1" min="0" max="512"></label></div>
-      <div><label>Valore 2<input type="number" id="exVal1" min="0" max="255"></label></div>
-    </div>
-    <div class="row">
-      <div><label>Canale 3<input type="number" id="exCh2" min="0" max="512"></label></div>
-      <div><label>Valore 3<input type="number" id="exVal2" min="0" max="255"></label></div>
-    </div>
-    <div class="row">
-      <div><label>Canale 4<input type="number" id="exCh3" min="0" max="512"></label></div>
-      <div><label>Valore 4<input type="number" id="exVal3" min="0" max="255"></label></div>
-    </div>
-  </fieldset>
-
-  <button type="submit">Salva configurazione</button>
+  <button type="submit" class="primary">Salva configurazione</button>
 </form>
 
-<fieldset>
-  <legend>Imposta ora RTC manualmente</legend>
-  <button id="setNowBtn" type="button">Imposta RTC all'ora di questo dispositivo</button>
-</fieldset>
+<section style="margin-top:16px">
+  <h2>Orologio</h2>
+  <button id="setNowBtn" type="button" style="margin-top:0">Imposta l'ora di questo dispositivo</button>
+</section>
 
-<fieldset>
-  <legend>Test manuale (debug)</legend>
-  <div class="hint">Tieni premuto per inviare l'impulso sul canale master (con i canali extra gia' impostati). Rilascia per spegnere. Funziona indipendentemente dalla finestra oraria e interrompe temporaneamente la riproduzione Morse automatica.</div>
-  <button id="testBtn" type="button">Tieni premuto per impulso DMX</button>
-</fieldset>
+<section>
+  <h2>Prova manuale</h2>
+  <p class="hint" style="margin:0">Invia l'impulso sul canale master finché resti premuto, con i canali extra già impostati. Vale anche fuori dalla finestra oraria e sospende la riproduzione automatica.</p>
+  <button id="testBtn" type="button">Tieni premuto per l'impulso</button>
+</section>
+</main>
+<div id="toast" role="status"></div>
 
 <script>
 // "formDirty" diventa true appena l'utente tocca un campo del form e non e' ancora
@@ -527,75 +539,100 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
 // i campi (altrimenti ogni 15s perderesti quello che stai scrivendo). L'orologio RTC
 // in alto invece si aggiorna sempre, anche a form "sporco".
 let formDirty = false;
-document.getElementById('cfgForm').addEventListener('input', () => { formDirty = true; });
+const $ = (id) => document.getElementById(id);
+$('cfgForm').addEventListener('input', () => { formDirty = true; });
+
+let toastTimer = null;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Anteprima della frase in codice Morse (solo grafica, il firmware ha la sua tabella).
+const MORSE = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',
+  0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+function drawMorse() {
+  let h = '';
+  for (const ch of $('phrase').value.toUpperCase()) {
+    if (ch === ' ') { h += '<b></b>'; continue; }
+    if (!MORSE[ch]) continue;
+    h += '<span>' + [...MORSE[ch]].map(s => s === '.' ? '<i></i>' : '<i class="b"></i>').join('') + '</span>';
+  }
+  $('morse').innerHTML = h;
+}
+$('phrase').addEventListener('input', drawMorse);
 
 async function loadConfig() {
   const r = await fetch('/api/config');
   const c = await r.json();
 
   if (!formDirty) {
-    document.getElementById('startH').value = c.startH;
-    document.getElementById('startM').value = c.startM;
-    document.getElementById('stopH').value = c.stopH;
-    document.getElementById('stopM').value = c.stopM;
-    document.getElementById('phrase').value = c.phrase;
-    document.getElementById('waitMin').value = c.waitMin;
-    document.getElementById('waitMax').value = c.waitMax;
-    document.getElementById('dmxAddress').value = c.dmxAddress;
+    $('startH').value = c.startH;
+    $('startM').value = c.startM;
+    $('stopH').value = c.stopH;
+    $('stopM').value = c.stopM;
+    $('phrase').value = c.phrase;
+    $('waitMin').value = c.waitMin;
+    $('waitMax').value = c.waitMax;
+    $('dmxAddress').value = c.dmxAddress;
     for (let i = 0; i < 4; i++) {
-      document.getElementById('exCh' + i).value = c.extraChannel[i];
-      document.getElementById('exVal' + i).value = c.extraValue[i];
+      $('exCh' + i).value = c.extraChannel[i];
+      $('exVal' + i).value = c.extraValue[i];
     }
+    drawMorse();
   }
 
   // Il clock si aggiorna sempre, indipendentemente da formDirty: non fa parte dei
   // campi modificabili quindi non c'e' rischio di perdere modifiche non salvate.
-  document.getElementById('clock').textContent =
-    `RTC: ${c.rtcYear}-${String(c.rtcMonth).padStart(2,'0')}-${String(c.rtcDay).padStart(2,'0')} ` +
-    `${String(c.rtcHour).padStart(2,'0')}:${String(c.rtcMinute).padStart(2,'0')}:${String(c.rtcSecond).padStart(2,'0')}`;
+  const p = (n) => String(n).padStart(2, '0');
+  $('clock').textContent =
+    `${c.rtcYear}-${p(c.rtcMonth)}-${p(c.rtcDay)} ${p(c.rtcHour)}:${p(c.rtcMinute)}:${p(c.rtcSecond)}`;
 }
 
 async function loadStatus() {
   const r = await fetch('/api/status');
   const s = await r.json();
-  document.getElementById('statusText').textContent =
-    s.state + (s.secondsToNextRepeat ? ` (prossima ripetizione tra ${s.secondsToNextRepeat}s)` : '');
+  $('statusText').textContent =
+    s.state + (s.secondsToNextRepeat ? `, prossima ripetizione tra ${s.secondsToNextRepeat} s` : '');
   // Durante il test manuale il pallino resta "on" (acceso) indipendentemente dalla
   // finestra oraria, cosi' e' visivamente chiaro che qualcosa sta trasmettendo DMX.
-  document.getElementById('statusDot').className = 'dot ' + ((s.inWindow || s.testActive) ? 'on' : 'off');
+  $('statusDot').className = 'dot' + ((s.inWindow || s.testActive) ? ' on' : '');
 }
 
-document.getElementById('cfgForm').addEventListener('submit', async (e) => {
+$('cfgForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const params = {
-    startH: document.getElementById('startH').value,
-    startM: document.getElementById('startM').value,
-    stopH: document.getElementById('stopH').value,
-    stopM: document.getElementById('stopM').value,
-    phrase: document.getElementById('phrase').value.toUpperCase(),
-    waitMin: document.getElementById('waitMin').value,
-    waitMax: document.getElementById('waitMax').value,
-    dmxAddress: document.getElementById('dmxAddress').value
+    startH: $('startH').value,
+    startM: $('startM').value,
+    stopH: $('stopH').value,
+    stopM: $('stopM').value,
+    phrase: $('phrase').value.toUpperCase(),
+    waitMin: $('waitMin').value,
+    waitMax: $('waitMax').value,
+    dmxAddress: $('dmxAddress').value
   };
   for (let i = 0; i < 4; i++) {
-    params['exCh' + i] = document.getElementById('exCh' + i).value;
-    params['exVal' + i] = document.getElementById('exVal' + i).value;
+    params['exCh' + i] = $('exCh' + i).value;
+    params['exVal' + i] = $('exVal' + i).value;
   }
   const body = new URLSearchParams(params);
   await fetch('/api/config', { method: 'POST', body });
   formDirty = false;   // salvato: da ora il refresh automatico puo' risincronizzare i campi
-  alert('Configurazione salvata.');
+  toast('Configurazione salvata');
   loadConfig();         // riallinea subito ai valori confermati (es. se il firmware ha corretto un range)
 });
 
-document.getElementById('setNowBtn').addEventListener('click', async () => {
+$('setNowBtn').addEventListener('click', async () => {
   const d = new Date();
   const body = new URLSearchParams({
     y: d.getFullYear(), mo: d.getMonth() + 1, d: d.getDate(),
     h: d.getHours(), mi: d.getMinutes(), s: d.getSeconds()
   });
   await fetch('/api/settime', { method: 'POST', body });
-  alert('RTC aggiornato.');
+  toast('Orologio aggiornato');
   loadConfig();
 });
 
@@ -614,7 +651,7 @@ async function sendTest(on) {
 
 function startTest() {
   if (testInterval) return; // gia' in corso (evita ping doppi se l'evento scatta due volte)
-  document.getElementById('testBtn').classList.add('active');
+  $('testBtn').classList.add('active');
   sendTest(1);
   testInterval = setInterval(() => sendTest(1), 300);
 }
@@ -624,11 +661,11 @@ function stopTest() {
     clearInterval(testInterval);
     testInterval = null;
   }
-  document.getElementById('testBtn').classList.remove('active');
+  $('testBtn').classList.remove('active');
   sendTest(0);
 }
 
-const testBtn = document.getElementById('testBtn');
+const testBtn = $('testBtn');
 testBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); startTest(); });
 testBtn.addEventListener('pointerup', stopTest);
 testBtn.addEventListener('pointerleave', stopTest);

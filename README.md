@@ -134,9 +134,11 @@ Schemi completi (macchina a stati, sequenza di configurazione, temporizzazione):
 
 ## Uso: configurazione dalla pagina web
 
+![Pagina di configurazione](docs/img/pagina-web.png)
+
 1. **Collegarsi** alla rete WiFi `MorseController` (password in `AP_PASSWORD`, riga 90 dello sketch; **cambiarla** prima di un uso pubblico).
 2. **Aprire** `http://192.168.4.1/` nel browser.
-3. **Impostare l'ora** con il pulsante «Imposta RTC all'ora di questo dispositivo» (al primo uso o se la batteria dell'orologio è scarica).
+3. **Impostare l'ora** con il pulsante «Imposta l'ora di questo dispositivo» (al primo uso o se la batteria dell'orologio è scarica).
 
    ![Impostazione dell'orario](docs/img/orario.png)
 
