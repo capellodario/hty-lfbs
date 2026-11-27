@@ -8,6 +8,10 @@ Assemblato, con il guscio nascosto per mostrare l'interno: scheda, orologio con 
 
 <img src="assemblaggio.png" alt="Assemblaggio: vista interna" width="560">
 
+Vista esplosa: guscio, scheda con componenti e fondo, separati lungo l'asse di montaggio.
+
+<img src="vista-esplosa.png" alt="Vista esplosa" width="640">
+
 ## File
 
 | File | Contenuto |
